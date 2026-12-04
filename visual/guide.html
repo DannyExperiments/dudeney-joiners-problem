@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The Joiner’s Problem · Dissection guide</title>
+<style>
+  :root { font-family: "Avenir Next", system-ui, sans-serif; color: #152a3d; background: #f5f2e9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 1060px; margin: 0 auto; padding: clamp(22px,5vw,64px) clamp(16px,4vw,44px); }
+  h1 { font: 600 clamp(34px,6vw,68px)/1.02 Georgia, serif; letter-spacing: -.045em; margin: 7px 0 14px; }
+  h2 { font: 600 23px/1.15 Georgia, serif; margin: 0 0 10px; }
+  p { margin: 0; line-height: 1.55; }
+  .overline { color: #445669; text-transform: uppercase; font-weight: 700; letter-spacing: .095em; font-size: .77rem; }
+  .intro { max-width: 64ch; color: #354c61; }
+  .modes { display: flex; gap: 8px; flex-wrap: wrap; margin: 25px 0 10px; }
+  button { background: #fffdf6; color: #183147; font: inherit; font-weight: 650; border-radius: 8px; border: 1px solid #8b9ba4; padding: 8px 14px; min-height: 44px; cursor: pointer; }
+  button[aria-pressed=true], #play { background: #19374c; color: #fffdf6; border-color: #19374c; }
+  :focus-visible { outline: 3px solid #9c4711; outline-offset: 3px; }
+  .panel { background: #fffdf7; border: 1px solid #c8d0c8; border-radius: 15px; overflow: hidden; }
+  canvas { display: block; width: 100%; height: clamp(290px, 50vw, 480px); background: #edf2ed; }
+  .controls { padding: 16px 19px; display: grid; grid-template-columns: auto minmax(100px,1fr) minmax(100px,.72fr); gap: 12px 22px; align-items: end; }
+  .controls.widths { grid-template-columns: 1fr minmax(100px, .75fr); }
+  .slider { display: grid; gap: 3px; }
+  .control-label { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; font-size: .89rem; font-weight: 650; }
+  input[type=range] { width: 100%; margin: 0; min-height: 30px; accent-color: #24685e; }
+  .legend { display: flex; flex-wrap: wrap; gap: 3px 18px; padding: 13px 19px; margin: 0; border-top: 1px solid #d0d8d0; list-style: none; font-size: .88rem; }
+  .legend li { display: flex; gap: 8px; align-items: center; min-height: 24px; }
+  .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: var(--ink); }
+  .notes { max-width: 74ch; margin-top: 20px; display: grid; gap: 9px; color: #354c61; }
+  .notes h2 { color: #152a3d; }
+  .stage { font-weight: 700; color: #19374c; }
+  [hidden] { display: none !important; }
+  @media (max-width: 550px) {
+    .controls { grid-template-columns: auto minmax(0,1fr); padding: 12px; gap: 6px 12px; }
+    .camera { grid-column: 1/-1; }
+    .controls.widths { grid-template-columns: 1fr; }
+    .legend { padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="overline">Henry E. Dudeney · 1913</p>
+  <h1>The Joiner’s Problem</h1>
+  <p class="intro">The house and square both have area 5. Three straight-edged pieces suffice, and the lower bound says that two cannot suffice even with measurable pieces.</p>
+
+  <div class="modes" role="group" aria-label="Guide view">
+    <button type="button" id="show-construction" aria-pressed="true">Three-piece construction</button>
+    <button type="button" id="show-widths" aria-pressed="false">Two-piece obstruction</button>
+  </div>
+
+  <section id="construction" aria-label="Three-piece construction">
+    <div class="panel">
+      <canvas id="board" aria-label="Illustration of two triangles rotating to form a square with a fixed central piece" role="img"></canvas>
+      <div class="controls">
+        <button id="play" type="button">Play</button>
+        <label class="slider" for="position">
+          <span class="control-label"><span>Reassembly</span><output id="stage" class="stage">House</output></span>
+          <input type="range" id="position" min="0" max="100" value="0">
+        </label>
+        <label class="slider camera" for="tilt">
+          <span class="control-label"><span>Camera tilt</span><output id="degrees">38°</output></span>
+          <input type="range" id="tilt" min="0" max="66" value="38">
+        </label>
+      </div>
+      <ul class="legend">
+        <li><span class="swatch" style="--ink:#258777"></span>Fixed quadrilateral</li>
+        <li><span class="swatch" style="--ink:#d68a32"></span>90° clockwise about V</li>
+        <li><span class="swatch" style="--ink:#586dd0"></span>90° counterclockwise about R</li>
+      </ul>
+    </div>
+    <div class="notes">
+      <h2>From house to square</h2>
+      <p>The cuts join the left midpoint to V and R. Both triangles rotate about these fixed vertices. The final side vectors (2, −1) and (1, 2) are perpendicular and have length √5. The slight lift makes the moving pieces easier to see.</p>
+    </div>
+  </section>
+
+  <section id="obstruction" aria-label="Two-piece obstruction" hidden>
+    <div class="panel">
+      <canvas id="width-chart" aria-label="Folded horizontal widths of the house and an equal-area axis-aligned square" role="img"></canvas>
+      <div class="controls widths">
+        <label class="slider" for="axis">
+          <span class="control-label"><span>Glide axis height</span><output id="axis-value">0.70</output></span>
+          <input type="range" id="axis" min="-1" max="3" value=".7" step=".05">
+        </label>
+        <button id="set-base" type="button">Put axis at base</button>
+      </div>
+      <ul class="legend">
+        <li><span class="swatch" style="--ink:#196c59"></span>House</li>
+        <li><span class="swatch" style="--ink:#444fa6"></span>Axis-aligned square example</li>
+      </ul>
+    </div>
+    <div class="notes">
+      <h2>Fold the widths about the glide line</h2>
+      <p>A horizontal glide preserves distance from its axis. Reassembly would therefore preserve the sum of the two horizontal widths at each distance from that axis.</p>
+      <p>The house’s baseline gives a jump of size 2 whenever the axis is away from the base. An oblique square has continuous widths, and an axis-aligned square can jump by √5 or 2√5. With the axis at the base the house’s folded width is at most 2, while the square’s inscribed disk guarantees a chord wider than 2.</p>
+      <p>The paper rules out other translations and glide directions by an odd boundary sum. Rotations and pure reflections are treated using signed edge lengths at equal distances from a fixed point.</p>
+    </div>
+  </section>
+</main>
+
+<script id="geometry" type="application/json">
+{
+  "vertices": {"A":[-1,1],"U":[-1,0],"V":[1,0],"W":[1,2],"R":[0,3],"L":[-1,2],"B":[2,2]},
+  "house": "UVWRL",
+  "square": "AVBR",
+  "pieces": [
+    {"source":"AVWR","target":"AVWR","pivot":null,"turn":0,"color":"#258777","label":"Fixed quadrilateral"},
+    {"source":"AUV","target":"BWV","pivot":"V","turn":-1,"color":"#d68a32","label":"Clockwise about V"},
+    {"source":"ALR","target":"BWR","pivot":"R","turn":1,"color":"#586dd0","label":"Counterclockwise about R"}
+  ]
+}
+</script>
+<script>
+  "use strict";
+  const byId = (id) => document.getElementById(id);
+  const data = JSON.parse(byId("geometry").textContent);
+  const views = ["construction", "obstruction"];
+  const modeButtons = [byId("show-construction"), byId("show-widths")];
+  const position = byId("position"), tilt = byId("tilt"), axis = byId("axis");
+  const board = byId("board"), chart = byId("width-chart"), play = byId("play");
+  let playing = false, frame = 0, startTime = 0, initial = 0;
+
+  function canvasSurface(canvas) {
+    const { width, height } = canvas.getBoundingClientRect();
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    const context = canvas.getContext("2d");
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    return [context, width, height];
+  }
+
+  function path(context, points, close = true) {
+    context.beginPath();
+    points.forEach(([x,y], index) => index ? context.lineTo(x,y) : context.moveTo(x,y));
+    if (close) context.closePath();
+  }
+
+  function rotated([x,y], [px,py], angle) {
+    return [px + Math.cos(angle)*(x-px) - Math.sin(angle)*(y-py),
+            py + Math.sin(angle)*(x-px) + Math.cos(angle)*(y-py)];
+  }
+
+  function drawBoard() {
+    if (byId("construction").hidden) return;
+    const [context, width, height] = canvasSurface(board);
+    const t = Number(position.value) / 100;
+    const angle = Number(tilt.value) * Math.PI / 180;
+    const yaw = -angle * .36;
+    const scale = Math.min(width / 4.8, height / 4);
+    const world = ([x,y,z=0]) => {
+      const dx = x-.3, dy = y-1.43;
+      const lateral = dx*Math.cos(yaw)-dy*Math.sin(yaw);
+      const depth = dx*Math.sin(yaw)+dy*Math.cos(yaw);
+      return [width/2+scale*lateral, height/2-scale*(depth*Math.cos(angle)+z*Math.sin(angle)),
+              depth*Math.sin(angle)-z*Math.cos(angle)];
+    };
+    const edge = (p1,p2) => { path(context,[world(p1),world(p2)],false); context.stroke(); };
+    const coords = (word) => [...word].map(letter => data.vertices[letter]);
+
+    context.strokeStyle = "#cfdad3";
+    context.lineWidth = 1;
+    for (let v=-3; v<=5; v+=.5) {
+      edge([v,-3],[v,5]);
+      edge([-3,v],[5,v]);
+    }
+    context.setLineDash([5,5]);
+    context.strokeStyle = t < .75 ? "#5a6b75" : "#92a59e";
+    context.lineWidth = 2;
+    path(context, coords(data.square).map(world));
+    context.stroke();
+    context.setLineDash([]);
+
+    const faces = [];
+    for (const spec of data.pieces) {
+      const z = spec.turn ? (spec.turn > 0 ? .23 : .36) * Math.sin(Math.PI*t) : 0;
+      const poly = coords(spec.source).map(point => spec.turn ? rotated(
+        point, data.vertices[spec.pivot], spec.turn*Math.PI*t/2,
+      ) : point);
+      const top = poly.map(([x,y]) => world([x,y,z]));
+      const bottom = poly.map(([x,y]) => world([x,y,z-.10]));
+      poly.forEach((_,index) => {
+        const next = (index+1)%poly.length;
+        faces.push({ points:[top[index],top[next],bottom[next],bottom[index]], color:"#296052", top:false });
+      });
+      faces.push({points:top, color:spec.color, top:true});
+    }
+    const depth = (face) => face.points.reduce((sum, point) => sum + point[2],0)/face.points.length;
+    faces.sort((a,b) => depth(b)-depth(a));
+    for (const face of faces) {
+      path(context, face.points);
+      context.fillStyle = face.color;
+      context.fill();
+      context.lineWidth = face.top ? 1.8 : 1;
+      context.strokeStyle = face.top ? "#f7fff8" : "#254a41";
+      context.stroke();
+    }
+    context.font = "700 15px system-ui";
+    for (const mark of ["V","R"]) {
+      const [x,y] = world(data.vertices[mark]);
+      context.beginPath();
+      context.arc(x,y,4,0,2*Math.PI);
+      context.fillStyle = "#fdfef8";
+      context.fill();
+      context.lineWidth = 1.6;
+      context.strokeStyle = "#19374c";
+      context.stroke();
+      context.fillStyle = "#19374c";
+      context.fillText(mark,x+6,y-7);
+    }
+    byId("stage").value = t === 0 ? "House" : t === 1 ? "Square" : Math.round(t*100) + "%";
+    byId("degrees").value = tilt.value + "°";
+  }
+
+  function drawWidths() {
+    if (byId("obstruction").hidden) return;
+    const [context, width, height] = canvasSurface(chart);
+    const a = Number(axis.value), s = Math.sqrt(5);
+    const left = 40, right = width - 23, top = 26, bottom = height - 40;
+    const x = (t) => left+(right-left)*(t/4.2), y = (w) => bottom-(bottom-top)*w/4.85;
+    const h = (n) => n < 0 || n > 3 ? 0 : n < 2 ? 2 : 2*(3-n);
+    const square = (n) => n > 0 && n < s ? s : 0;
+    context.font = "12px system-ui";
+    context.fillStyle = "#2d4559";
+    context.strokeStyle = "#c6d2cb";
+    for (let j=0; j<=4; j++) {
+      path(context, [[left,y(j)],[right,y(j)]], false);
+      context.stroke();
+      context.fillText(String(j),left-19,y(j)+4);
+      context.fillText(String(j),x(j)-3,bottom+17);
+    }
+    context.fillText("Width", 7, top-7);
+    context.fillText("Distance from glide axis",Math.max(left,right-143),height-7);
+    const curves = [[h,"#196c59",[0,2,3]],[square,"#444fa6",[0,s]]];
+    for (const [profile,color,breaks] of curves) {
+      const knots = [0,...breaks.map(k => Math.abs(k-a)).filter(t => t>0 && t<4.2),4.2];
+      const sorted = [...new Set(knots)].sort((p,q) => p-q);
+      const folded = (t) => profile(a+t) + profile(a-t);
+      const points = [];
+      for (let i=0; i<sorted.length-1; i++) {
+        const l=sorted[i], r=sorted[i+1], delta=Math.min((r-l)/10,1e-8);
+        points.push([x(l),y(folded(l+delta))],[x(r),y(folded(r-delta))]);
+      }
+      context.strokeStyle = color;
+      context.lineWidth = 3;
+      path(context, points, false);
+      context.stroke();
+    }
+    byId("axis-value").value = a.toFixed(2);
+  }
+
+  function stopPlayback() {
+    playing = false;
+    cancelAnimationFrame(frame);
+    play.textContent = "Play";
+  }
+
+  function animate(now) {
+    if (!playing) return;
+    if (!startTime) startTime = now;
+    position.value = Math.min(100, initial+(now-startTime)/29);
+    drawBoard();
+    if (position.value === "100") stopPlayback();
+    else frame = requestAnimationFrame(animate);
+  }
+
+  modeButtons.forEach((button,index) => button.addEventListener("click", () => {
+    views.forEach((name,i) => {
+      byId(name).hidden = i !== index;
+      modeButtons[i].setAttribute("aria-pressed", String(i===index));
+    });
+    stopPlayback();
+    (index === 0 ? drawBoard : drawWidths)();
+  }));
+  play.addEventListener("click", () => {
+    if (playing) { stopPlayback(); return; }
+    if (position.value === "100") position.value = 0;
+    initial = Number(position.value);
+    startTime = 0;
+    playing = true;
+    play.textContent = "Pause";
+    frame = requestAnimationFrame(animate);
+  });
+  position.addEventListener("input", () => { stopPlayback(); drawBoard(); });
+  tilt.addEventListener("input", drawBoard);
+  axis.addEventListener("input", drawWidths);
+  byId("set-base").addEventListener("click", () => { axis.value = 0; drawWidths(); });
+  window.addEventListener("resize", () => { drawBoard(); drawWidths(); });
+  drawBoard();
+</script>
+</body>
+</html>

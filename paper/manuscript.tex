@@ -1,0 +1,149 @@
+\documentclass[a4paper,11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{
+  hidelinks,
+  pdftitle={Three pieces are necessary in Dudeney's Joiner's Problem},
+  pdfauthor={},
+  pdfsubject={A two-piece dissection obstruction for Dudeney's 1913 house},
+  pdfkeywords={geometric dissection, Joiner's Problem, Henry Dudeney, measurable pieces}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\ind}{\chi}
+\newcommand{\side}{\sqrt{5}}
+
+\title[Three pieces in Dudeney's Joiner's Problem]{Three pieces are necessary\\in Dudeney's Joiner's Problem}
+\date{4 December 2026}
+
+\begin{document}
+\begin{abstract}
+Dudeney's 1913 Joiner's Problem asks how few pieces of an illustrated house-shaped board can be rearranged into a square. We prove that his three-piece construction is optimal, even for disconnected Lebesgue-measurable pieces and Euclidean isometries with reflections, with the partitions understood up to area zero. For polygonal pieces, the proof uses cancellation of signed boundary lengths and a comparison of folded widths. Disk areas and finite telescoping extend the argument to measurable pieces. The same method excludes a two-piece measurable dissection of a regular pentagon into a square.
+\end{abstract}
+\maketitle
+
+\section{The board and the construction}
+
+In the October 1913 \emph{Strand Magazine}, Dudeney asked for the minimum number of pieces needed to cut an illustrated house-shaped board into a square without waste \cite{dudeneyquestion}. The pictured board has a square body and a centered, full-width triangular roof of one quarter the body's area. The November answer states that the minimum is three and shows a construction \cite{dudeneyanswer}. Lindgren later gave a tessellation construction for a gable end \cite[Fig.~11.1]{lindgren}. The contribution here is a lower-bound proof for Dudeney's pictured board. Historical priority for that proof remains under investigation.
+
+\begin{theorem}\label{thm:house}
+Let \(H\) be the polygon with vertices
+\[
+(-1,0),\quad (1,0),\quad (1,2),\quad (0,3),\quad (-1,2).
+\]
+The minimum number of polygonal pieces that can reassemble \(H\) into a square by Euclidean isometries is three. The same minimum holds for arbitrary Lebesgue-measurable pieces when both partitions are interpreted up to sets of area zero. Reflections and disconnected pieces are allowed.
+\end{theorem}
+
+Take \(A=(-1,1)\), \(U=(-1,0)\), \(V=(1,0)\), \(W=(1,2)\), \(R=(0,3)\) and \(L=(-1,2)\). Cut along \(AV\) and \(AR\). Keep \(AVWR\) fixed. Rotate \(AUV\) clockwise by \(90^\circ\) about \(V\), and \(ALR\) counterclockwise by \(90^\circ\) about \(R\). The resulting triangles are \(BWV\) and \(BWR\), where \(B=(2,2)\). The vectors \(V-A=(2,-1)\) and \(R-A=(1,2)\) are perpendicular and both have length \(\side\), so \(AVBR\) is a square. Since \(W=A+\tfrac35(V-A)+\tfrac45(R-A)\) lies in its interior, the three pieces fill it with disjoint interiors.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(106,43)
+  \qbezier(10,4)(21,4)(32,4) \qbezier(32,4)(32,15)(32,26)
+  \qbezier(32,26)(26.5,31.5)(21,37) \qbezier(21,37)(15.5,31.5)(10,26)
+  \qbezier(10,26)(10,15)(10,4) \qbezier(10,15)(21,9.5)(32,4)
+  \qbezier(10,15)(15.5,26)(21,37)
+  \put(5,13){\(A\)} \put(32,0){\(V\)} \put(20,39){\(R\)}
+  \qbezier(66,15)(77,9.5)(88,4) \qbezier(88,4)(93.5,15)(99,26)
+  \qbezier(99,26)(88,31.5)(77,37) \qbezier(77,37)(71.5,26)(66,15)
+  \qbezier(88,4)(88,15)(88,26) \qbezier(88,26)(82.5,31.5)(77,37)
+  \qbezier(88,26)(93.5,26)(99,26)
+  \put(61,13){\(A\)} \put(88,0){\(V\)} \put(76,39){\(R\)}
+  \put(101,24){\(B\)} \put(82,23.5){\(W\)}
+\end{picture}
+\caption{Dudeney's cuts in the house and the resulting square.}
+\end{figure}
+
+\section{Lower bound for straight-edged pieces}
+
+We regard a polygonal region as a finite union of closed polygons with nonempty interiors. Common edges and vertices have area zero. In a hypothetical two-piece reassembly, compose both motions with the inverse of the motion of the first piece. We may then write the following identities almost everywhere:
+\begin{equation}\label{eq:partition}
+  \ind_H=\ind_P+\ind_Q,\qquad
+  \ind_S=\ind_P+\ind_{gQ}.
+\end{equation}
+Here \(P\) stays fixed, \(g\) is an isometry, and \(S\) is a square of side \(s=\side\), since the area is \(5\). For every measurable region \(E\) with \(gE=E\), equation \eqref{eq:partition} gives \(|H\cap E|=|S\cap E|\). An isometry either fixes a point, is a nonzero translation, or is a glide reflection with a nonzero shift along its axis.
+
+\subsection*{Motions that fix a point}
+
+Let \(O\) be a fixed point. In the case of a pure reflection we take \(O\) on its axis. For a boundary edge \(e\) of a polygonal set \(X\), let \(n_e\) be its outward unit normal and put \(h_e=(x-O)\cdot n_e\) for \(x\in e\). Write \(|e|\) for length. For \(d>0\) define
+\begin{equation}\label{eq:edge}
+\Phi_{O,d}(X)=
+  \sum_{\substack{e\subset\partial X\\|h_e|=d}}\sgn(h_e)|e|.
+\end{equation}
+This is additive for polygonal partitions, including those with holes, T-junctions, or shared subsegments. To see this, take a common arrangement of supporting lines. On an open segment of a line of the arrangement, choose a unit normal \(n\) from the minus-side cell to the plus-side cell. With \(h=(x-O)\cdot n\), its contribution for \(|h|=d\) is its length times \(\sgn(h)\) times the difference of the indicator values on the two cells, minus side first. This expression is linear in the indicator. It also shows that subdividing an edge leaves the sum unchanged. Isometries fixing \(O\) transport the outward normals and preserve \(h_e\), so \eqref{eq:partition} implies \(\Phi_{O,d}(H)=\Phi_{O,d}(S)\).
+
+Each house sum belongs to \(2\mathbb Z+\sqrt{2}\mathbb Z\), and each square sum is \(s\) times an integer signed edge count. Since \(\sqrt{5}\notin\mathbb Q(\sqrt{2})\), the square count at each \(d>0\) is zero. Multiplying these counts by \(d\) and summing gives \(\sum_{e\subset\partial S}h_e=0\). The signed distances of opposite square edges sum to \(s\) for each pair, for any \(O\), giving \(2s>0\).
+
+\subsection*{Motions without a fixed point}
+
+If \(F\) is an odd function on unit normals, the boundary sum \(J_F(X)=\sum_{e\subset\partial X}|e|F(n_e)\) is additive by the same indicator-jump argument. Let \(T\) be the linear part of \(g\). It is the identity or a reflection. For \(F\) with \(F(Tn)=F(n)\), both additivity and invariance under \(g\) hold. Then \(J_F(H)=J_F(S)=0\) because opposite edges of \(S\) cancel.
+
+Let \(n_0=(0,-1)\) be the bottom normal of \(H\). If \(Tn_0\ne -n_0\), the orbit of \(n_0\) under \(T\) is disjoint from its antipodal orbit. Choose \(F\) to be \(1\) on the orbit of \(n_0\), \(-1\) on its antipodal orbit and \(0\) elsewhere. The vertical sides of \(H\) cancel, the bottom contributes \(2\), and the roof contributes an integer multiple of \(\sqrt{2}\). Their sum is nonzero. Hence \(Tn_0=-n_0\), and \(g\) must be a glide reflection along a horizontal line \(y=a\).
+
+Write \(w_X(y)\) for the length of the horizontal slice of \(X\) at height \(y\). The glide preserves \(|y-a|\). Area equality on strips where \(|y-a|\) lies in a given interval implies, for almost every \(t>0\),
+\begin{equation}\label{eq:fold}
+w_H(a+t)+w_H(a-t) = w_S(a+t)+w_S(a-t)
+\end{equation}
+by Fubini's theorem. The house width equals \(2\) for \(0<y<2\), drops linearly to zero for \(2<y<3\), and vanishes outside \([0,3]\). If \(a\ne0\), the folded house width therefore has a jump of magnitude \(2\) at \(t=|a|\). An oblique square has continuous width. An axis-aligned square has width \(s\) on an interval and zero elsewhere, so its nonzero folded jumps have magnitudes \(s\) or \(2s\). Equality almost everywhere forces the same one-sided limits for these piecewise continuous profiles. This gives \(a=0\).
+
+When \(a=0\), the folded house width is at most \(2\). The inscribed disk of \(S\) has radius \(\side/2\), and its horizontal chords have length greater than \(2\) at heights within \(1/2\) of the center height. The absolute values of those heights give a positive-measure set of \(t>0\) where the folded square width exceeds \(2\). This contradicts \eqref{eq:fold}. A one-piece solution would give a two-piece solution by subdivision using the same motion on both pieces. This proves the polygonal lower bound.
+
+\section{Extension to measurable pieces}
+
+Equation \eqref{eq:partition} and area equality on invariant regions remain valid. The next two lemmas supply the polygonal invariants using just the source and target outlines.
+
+\begin{lemma}[Disk areas determine the signed sums]\label{lem:disks}
+Let \(X\) and \(Y\) be polygonal regions and \(O\) a point. If \(|X\cap B(O,r)|=|Y\cap B(O,r)|\) for every \(r>0\), then \(\Phi_{O,d}(X)=\Phi_{O,d}(Y)\) for all \(d>0\).
+\end{lemma}
+
+\begin{proof}
+Write \(A_X(r)=|X\cap B(O,r)|\) and \(L_e(r)=|e\cap B(O,r)|\). For radii avoiding the distances to vertices and supporting lines, the divergence theorem for the field \(x-O\) gives
+\[
+2A_X(r)-r A_X'(r)=\sum_{e\subset\partial X} h_e L_e(r).
+\]
+The circular boundary contributes \(r A_X'(r)\) by polar integration. Equality of the area functions thus implies equality of the two boundary sums. For \(d>0\), let \(G^X_d(r)\) be the sum of \(h_e L_e(r)\) over \(|h_e|=d\). Each group contributes zero for \(r\le d\), including at tangency, where the intersection length is zero. Edges with \(h_e=0\) contribute zero for every radius.
+
+On an open interval between exceptional radii the number \(k_e\) of circle intersections in the interior of each edge is constant. Along the edge, the ends of the disk intersection have coordinates \(\pm\sqrt{r^2-h_e^2}\) relative to the perpendicular foot. Hence \(L_e'(r)=k_e r/\sqrt{r^2-h_e^2}\) when \(r>|h_e|\) and the length is zero when \(r<|h_e|\). Differentiating equality of the boundary sums yields a linear relation among \(r/\sqrt{r^2-d^2}\) for the active distances \(d\). Each active distance is below every radius in the interval. Analyticity extends the relation to \(r>\max d\), where only the term of largest \(d\) diverges as \(r\) decreases to \(\max d\). Its coefficient is zero, and the argument repeats on the remaining half-line. It follows that each difference \(G^X_d-G^Y_d\) is constant on the regular intervals. Continuity and the zero values for \(r\le d\) give equality for all \(r\). At a radius containing all edges, divide by \(d\) to recover \eqref{eq:edge}.
+\end{proof}
+
+\begin{lemma}[Polygonal representatives for drifting motions]\label{lem:drift}
+Suppose two bounded polygonal regions satisfy \eqref{eq:partition} with measurable pieces, and \(g\) is a nonzero translation or a glide reflection with nonzero shift. The pieces have polygonal representatives satisfying the same identities.
+\end{lemma}
+
+\begin{proof}
+Set \(b=\ind_Q\) and \(f=\ind_S-\ind_H\), so \(f=b\circ g^{-1}-b\) almost everywhere. Take \(Q\subseteq H\) by changing a null set, and let \(K\) be a bounded polygonal box containing \(H\). The coordinate of \(g^{-j}x\) in the translation direction changes by a fixed nonzero amount per step. Thus \(g^{-N-1}K\) misses \(H\) for some uniform \(N\). Telescoping yields, for almost every \(x\in K\),
+\begin{equation}\label{eq:drift}
+b(x)=-\sum_{j=0}^N f(g^{-j}x).
+\end{equation}
+The exceptional sets are a finite union of isometric images of null sets. The right-hand side of \eqref{eq:drift} is constant on each open cell of the finite arrangement of the supporting lines of \(g^jH\) and \(g^jS\) in \(K\), for \(0\le j\le N\). Take the closures of the cells inside \(H\) on which the right-hand side equals \(1\) for \(Q\), and the closures of the remaining cells in \(H\) for \(P\). This changes the pieces only on null sets and preserves \eqref{eq:partition}, since isometries preserve null sets.
+\end{proof}
+
+If \(g\) fixes \(O\), its invariant disks give the hypotheses of Lemma~\ref{lem:disks}. The signed square counts again give the contradiction. All other motions have the polygonal representatives of Lemma~\ref{lem:drift}, so the odd-normal and folded-width obstructions apply. This proves the measurable part of Theorem~\ref{thm:house}.
+
+\clearpage
+\section{A regular pentagon with measurable pieces}
+
+Kish's polygonal lower bound for regular \(n\)-gons and rectangular targets already includes the regular pentagon \cite[Corollaries 2 and 6]{kish}. The following consequence has a square target and allows measurable pieces.
+
+\begin{theorem}\label{thm:pentagon}
+A regular pentagon cannot be reassembled into a square in two Lebesgue-measurable pieces. Both partitions are taken up to area zero, and reflections are allowed.
+\end{theorem}
+
+\begin{proof}
+Let \(H\) now be the regular pentagon of unit side. The equal-area square has side \(s\) with \(s^2=\tfrac54\cot(\pi/5)>1\). If \(s\) were rational, \(\cot^2(\pi/5)\) would be rational, contradicting \(\cos(2\pi/5)=(\sqrt{5}-1)/4\) by the double-angle identity. Normalize as in \eqref{eq:partition}. When there is a fixed point, Lemma~\ref{lem:disks} gives signed sums that are integral for the pentagon and integer multiples of \(s\) for the square. Every signed square count must vanish, again contradicting the total signed support distances \(2s\).
+
+For a translation or glide, first apply Lemma~\ref{lem:drift}. Let \(N\) be the five edge normals of the pentagon. If \(-n\notin TN\) for some \(n\in N\), the \(T\)-orbit of \(n\) and its antipodal orbit are disjoint, and neither \(-n\) nor \(-Tn\) lies in \(N\). Indeed \(N\) has no antipodal pair, and \(T^{-1}=T\). The odd test supported on those orbits, with values \(1\) and \(-1\) respectively, gives a positive pentagon sum and a zero square sum. Therefore \(TN=-N\). This excludes translations. In the glide case, \(-T\) is a reflection permuting the five normals. Its involution on an odd set has a fixed normal, perpendicular to the glide axis.
+
+Place the corresponding pentagon edge horizontally at \(y=0\), with the pentagon above it. Its width has a jump of size \(1\) at the base, is continuous elsewhere, and increases just above the base since the base angles are obtuse. Folding the widths as in \eqref{eq:fold} forces the glide line to be at \(y=0\): otherwise the pentagon has a positive-height jump of magnitude \(1\), while the square has either no such jumps or jumps of magnitude \(s\) or \(2s\). An axis-aligned square still has a jump at its largest positive folded height, where the pentagon's folded width is continuous. For an oblique square, equality of the folded profiles as \(t\) approaches zero gives \(2w_S(0)=1\). Thus zero lies in the interior of the square's vertical support. Convexity makes the square's chord-width function concave on that support (a convex combination of two horizontal intervals lies in the intervening chord). For small positive \(t\), the folded square width satisfies \(w_S(t)+w_S(-t)\le 2w_S(0)=1\), while the folded pentagon width exceeds \(1\). This is a contradiction.
+\end{proof}
+
+The six-piece square construction reported by Sloane and Theobald gives an upper bound for the pentagon-to-square problem \cite[\S 3]{sloanetheobald}. Theorem~\ref{thm:pentagon} supplies the lower bound of three in the measurable model.
+
+\section*{Verification}
+The lower bounds are analytic. The accompanying exact replay corroborates the coordinates of Dudeney's construction and checks the boundary invariant on explicit arrangements. The proof has received internal Codex checks. Claude feedback relayed by the project owner included a check of the regular-pentagon argument. Specialist review and formal proof-assistant verification remain pending.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

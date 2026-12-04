@@ -1,0 +1,10 @@
+{
+  "vertices": {"A":[-1,1],"U":[-1,0],"V":[1,0],"W":[1,2],"R":[0,3],"L":[-1,2],"B":[2,2]},
+  "house": "UVWRL",
+  "square": "AVBR",
+  "pieces": [
+    {"source":"AVWR","target":"AVWR","pivot":null,"turn":0,"color":"#258777","label":"Fixed quadrilateral"},
+    {"source":"AUV","target":"BWV","pivot":"V","turn":-1,"color":"#d68a32","label":"Clockwise about V"},
+    {"source":"ALR","target":"BWR","pivot":"R","turn":1,"color":"#586dd0","label":"Counterclockwise about R"}
+  ]
+}
