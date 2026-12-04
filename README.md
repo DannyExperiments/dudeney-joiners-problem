@@ -3,10 +3,11 @@
 [![Evidence verification](https://github.com/DannyExperiments/dudeney-joiners-problem/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dudeney-joiners-problem/actions/workflows/verify.yml)
 [![PDF and source checks](https://github.com/DannyExperiments/dudeney-joiners-problem/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dudeney-joiners-problem/actions/workflows/pdf.yml)
 [![Exact geometry replay](https://github.com/DannyExperiments/dudeney-joiners-problem/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dudeney-joiners-problem/actions/workflows/replay.yml)
+[![Partial Lean check](https://github.com/DannyExperiments/dudeney-joiners-problem/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dudeney-joiners-problem/actions/workflows/lean.yml)
 
 **Answer.** Dudeney’s 1913 house requires exactly **three pieces** to form a square. The lower bound allows reflections and disconnected pieces. It also holds for arbitrary Lebesgue-measurable pieces when partitions are taken up to sets of area zero.
 
-[Paper (PDF)](paper/manuscript.pdf) · [TeX source](paper/manuscript.tex) · [Problem and proof sketch](PROBLEM_AND_PROOF.md) · [Offline explorer](visual/guide.html) · [Reproduce](REPRODUCIBILITY.md) · [Citation](CITATION.cff)
+[Paper (PDF)](paper/manuscript.pdf) · [TeX source](paper/manuscript.tex) · [Problem and proof sketch](PROBLEM_AND_PROOF.md) · [Offline explorer](visual/guide.html) · [Reproduce](REPRODUCIBILITY.md) · [Citation](CITATION.cff) · [Licenses](LICENSE_STATUS.md)
 
 ![The two triangles rotate about the lower right corner and roof apex to form a square with the fixed central piece.](visual/preview.gif)
 

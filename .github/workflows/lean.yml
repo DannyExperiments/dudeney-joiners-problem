@@ -1,0 +1,38 @@
+name: Partial Lean check
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    name: Check signed-count and telescoping lemmas in Lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify and unpack the pinned Lean release
+        env:
+          LEAN_ARCHIVE_URL: https://github.com/leanprover/lean4/releases/download/v4.30.0/lean-4.30.0-linux.tar.zst
+          LEAN_ARCHIVE_SHA256: 4dad74141c2c119ca1aa626656be83b8e14238afba97271fd7bf1eb3f081b319
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/joiners-lean.tar.zst"
+          lean_dir="$RUNNER_TEMP/joiners-lean"
+          curl --fail --silent --show-error --location --retry 2 --max-time 240 --output "$archive" "$LEAN_ARCHIVE_URL"
+          printf '%s  %s\n' "$LEAN_ARCHIVE_SHA256" "$archive" | sha256sum -c -
+          mkdir "$lean_dir"
+          tar --zstd --extract --file "$archive" --directory "$lean_dir" --strip-components=1
+          "$lean_dir/bin/lean" --version
+      - name: Rebuild and compare the theorem axiom report
+        working-directory: formalization/lean
+        run: |
+          set -euo pipefail
+          lean_bin="$RUNNER_TEMP/joiners-lean/bin/lean"
+          build_dir=$(mktemp -d)
+          if grep -nE '(^|[^[:alnum:]_])(sorry|admit|native_decide|unsafe)([^[:alnum:]_]|$)|^[[:space:]]*axiom[[:space:]]' Arithmetic.lean Joiners.lean; then
+            exit 1
+          fi
+          "$lean_bin" -o "$build_dir/Arithmetic.olean" Arithmetic.lean > "$build_dir/axioms.txt"
+          "$lean_bin" -o "$build_dir/Joiners.olean" Joiners.lean >> "$build_dir/axioms.txt"
+          diff -u AXIOMS.txt "$build_dir/axioms.txt"
