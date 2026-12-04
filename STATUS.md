@@ -1,6 +1,6 @@
 # Status
 
-The paper is a fully specified proof candidate for the optimal dissection of the exact 1913 house. Two follow-up internal Codex checks of the frozen proof found no invalid inference. Their wording repairs are incorporated in the manuscript. Historical priority remains provisional. Independent specialist review and proof-assistant formalization are pending.
+The paper is a fully specified proof candidate for the optimal dissection of the exact 1913 house. Two follow-up internal Codex checks of the frozen proof found no invalid inference. The project owner relayed a subsequent Claude review of the manuscript, replay and hashes, with no mathematical errors reported. The manuscript incorporates the resulting clarifications. Historical priority remains provisional. Independent specialist review and proof-assistant formalization are pending.
 
 The regular-pentagon theorem in the paper extends a known polygonal lower bound to measurable pieces for the square target. The exact minimum for the regular pentagon is outside the result.
 

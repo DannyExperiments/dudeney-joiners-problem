@@ -4,7 +4,7 @@
 \hypersetup{
   hidelinks,
   pdftitle={Three pieces are necessary in Dudeney's Joiner's Problem},
-  pdfauthor={},
+  pdfauthor={DannyExperiments},
   pdfsubject={A two-piece dissection obstruction for Dudeney's 1913 house},
   pdfkeywords={geometric dissection, Joiner's Problem, Henry Dudeney, measurable pieces}
 }
@@ -15,6 +15,7 @@
 \newcommand{\side}{\sqrt{5}}
 
 \title[Three pieces in Dudeney's Joiner's Problem]{Three pieces are necessary\\in Dudeney's Joiner's Problem}
+\author{DannyExperiments}
 \date{4 December 2026}
 
 \begin{document}
@@ -25,7 +26,7 @@ Dudeney's 1913 Joiner's Problem asks how few pieces of an illustrated house-shap
 
 \section{The board and the construction}
 
-In the October 1913 \emph{Strand Magazine}, Dudeney asked for the minimum number of pieces needed to cut an illustrated house-shaped board into a square without waste \cite{dudeneyquestion}. The pictured board has a square body and a centered, full-width triangular roof of one quarter the body's area. The November answer states that the minimum is three and shows a construction \cite{dudeneyanswer}. Lindgren later gave a tessellation construction for a gable end \cite[Fig.~11.1]{lindgren}. The contribution here is a lower-bound proof for Dudeney's pictured board. Historical priority for that proof remains under investigation.
+In the October 1913 \emph{Strand Magazine}, Dudeney asked for the minimum number of pieces needed to cut an illustrated house-shaped board into a square without waste \cite{dudeneyquestion}. The pictured board has a square body and a centered, full-width triangular roof of one quarter the body's area. The November answer states that the minimum is three and shows a construction \cite{dudeneyanswer}. Dudeney republished both in his 1917 collection \cite[Problem~151]{dudeneybook}. Perelman included the same construction in a 1924 collection \cite[Problem~37]{perelman1924}. Lindgren later gave a tessellation construction for a gable end \cite[Fig.~11.1]{lindgren}. The contribution here is a lower-bound proof for Dudeney's pictured board. Historical priority for that proof remains under investigation.
 
 \begin{theorem}\label{thm:house}
 Let \(H\) be the polygon with vertices
@@ -58,6 +59,8 @@ Take \(A=(-1,1)\), \(U=(-1,0)\), \(V=(1,0)\), \(W=(1,2)\), \(R=(0,3)\) and \(L=(
 
 \section{Lower bound for straight-edged pieces}
 
+For Dudeney's equilateral-triangle puzzle, Demaine, Kamata and Uehara obtain a lower bound of three because each pair of triangle corners is farther apart than the square's diagonal \cite[Lemma~14]{demaine2026}. The diameter of the house is \(\sqrt{10}\), as follows by comparing vertex pairs, with equality from \((-1,0)\) to \((0,3)\). This is exactly the diagonal of the equal-area square, so the corner-distance argument gives no exclusion for the house. The general \(\lceil n/4\rceil\) bound for convex \(n\)-gons under polygonal cuts gives two for this board \cite[Theorem~8]{kranakis2000}.
+
 We regard a polygonal region as a finite union of closed polygons with nonempty interiors. Common edges and vertices have area zero. In a hypothetical two-piece reassembly, compose both motions with the inverse of the motion of the first piece. We may then write the following identities almost everywhere:
 \begin{equation}\label{eq:partition}
   \ind_H=\ind_P+\ind_Q,\qquad
@@ -80,7 +83,7 @@ Each house sum belongs to \(2\mathbb Z+\sqrt{2}\mathbb Z\), and each square sum 
 
 If \(F\) is an odd function on unit normals, the boundary sum \(J_F(X)=\sum_{e\subset\partial X}|e|F(n_e)\) is additive by the same indicator-jump argument. Let \(T\) be the linear part of \(g\). It is the identity or a reflection. For \(F\) with \(F(Tn)=F(n)\), both additivity and invariance under \(g\) hold. Then \(J_F(H)=J_F(S)=0\) because opposite edges of \(S\) cancel.
 
-Let \(n_0=(0,-1)\) be the bottom normal of \(H\). If \(Tn_0\ne -n_0\), the orbit of \(n_0\) under \(T\) is disjoint from its antipodal orbit. Choose \(F\) to be \(1\) on the orbit of \(n_0\), \(-1\) on its antipodal orbit and \(0\) elsewhere. The vertical sides of \(H\) cancel, the bottom contributes \(2\), and the roof contributes an integer multiple of \(\sqrt{2}\). Their sum is nonzero. Hence \(Tn_0=-n_0\), and \(g\) must be a glide reflection along a horizontal line \(y=a\).
+Let \(n_0=(0,-1)\) be the bottom normal of \(H\). If \(Tn_0\ne -n_0\), the orbit of \(n_0\) under \(T\) is disjoint from its antipodal orbit. Choose \(F\) to be \(1\) on the orbit of \(n_0\), \(-1\) on its antipodal orbit and \(0\) elsewhere. The two vertical sides of \(H\) contribute zero in total, the bottom contributes \(2\), and the roof contributes an integer multiple of \(\sqrt{2}\). Their sum is nonzero. Hence \(Tn_0=-n_0\), and \(g\) must be a glide reflection along a horizontal line \(y=a\).
 
 Write \(w_X(y)\) for the length of the horizontal slice of \(X\) at height \(y\). The glide preserves \(|y-a|\). Area equality on strips where \(|y-a|\) lies in a given interval implies, for almost every \(t>0\),
 \begin{equation}\label{eq:fold}
@@ -103,7 +106,7 @@ Write \(A_X(r)=|X\cap B(O,r)|\) and \(L_e(r)=|e\cap B(O,r)|\). For radii avoidin
 \[
 2A_X(r)-r A_X'(r)=\sum_{e\subset\partial X} h_e L_e(r).
 \]
-The circular boundary contributes \(r A_X'(r)\) by polar integration. Equality of the area functions thus implies equality of the two boundary sums. For \(d>0\), let \(G^X_d(r)\) be the sum of \(h_e L_e(r)\) over \(|h_e|=d\). Each group contributes zero for \(r\le d\), including at tangency, where the intersection length is zero. Edges with \(h_e=0\) contribute zero for every radius.
+The circular boundary contributes \(r A_X'(r)\) by polar integration. At any radius \(r>0\) the circle meets \(\partial X\) in finitely many points, so dominated convergence in the angular integral makes the circular length continuous in \(r\). Polar integration then gives \(A_X'(r)\) equal to that length for every \(r>0\). Each \(L_e\) is continuous as well, so the identity holds at the exceptional radii by continuity. Equality of the area functions therefore gives equality of the boundary sums for all \(r>0\). For \(d>0\), let \(G^X_d(r)\) be the sum of \(h_e L_e(r)\) over \(|h_e|=d\). Each group contributes zero for \(r\le d\), including at tangency, where the intersection length is zero. Edges with \(h_e=0\) contribute zero for every radius.
 
 On an open interval between exceptional radii the number \(k_e\) of circle intersections in the interior of each edge is constant. Along the edge, the ends of the disk intersection have coordinates \(\pm\sqrt{r^2-h_e^2}\) relative to the perpendicular foot. Hence \(L_e'(r)=k_e r/\sqrt{r^2-h_e^2}\) when \(r>|h_e|\) and the length is zero when \(r<|h_e|\). Differentiating equality of the boundary sums yields a linear relation among \(r/\sqrt{r^2-d^2}\) for the active distances \(d\). Each active distance is below every radius in the interval. Analyticity extends the relation to \(r>\max d\), where only the term of largest \(d\) diverges as \(r\) decreases to \(\max d\). Its coefficient is zero, and the argument repeats on the remaining half-line. It follows that each difference \(G^X_d-G^Y_d\) is constant on the regular intervals. Continuity and the zero values for \(r\le d\) give equality for all \(r\). At a radius containing all edges, divide by \(d\) to recover \eqref{eq:edge}.
 \end{proof}
@@ -120,9 +123,8 @@ b(x)=-\sum_{j=0}^N f(g^{-j}x).
 The exceptional sets are a finite union of isometric images of null sets. The right-hand side of \eqref{eq:drift} is constant on each open cell of the finite arrangement of the supporting lines of \(g^jH\) and \(g^jS\) in \(K\), for \(0\le j\le N\). Take the closures of the cells inside \(H\) on which the right-hand side equals \(1\) for \(Q\), and the closures of the remaining cells in \(H\) for \(P\). This changes the pieces only on null sets and preserves \eqref{eq:partition}, since isometries preserve null sets.
 \end{proof}
 
-If \(g\) fixes \(O\), its invariant disks give the hypotheses of Lemma~\ref{lem:disks}. The signed square counts again give the contradiction. All other motions have the polygonal representatives of Lemma~\ref{lem:drift}, so the odd-normal and folded-width obstructions apply. This proves the measurable part of Theorem~\ref{thm:house}.
+If \(g\) fixes \(O\), its invariant disks give the hypotheses of Lemma~\ref{lem:disks}. The signed square counts again give the contradiction. All other motions have the polygonal representatives of Lemma~\ref{lem:drift}, so the odd-normal and folded-width obstructions apply. A one-piece measurable solution could be split into two positive-area pieces along the vertical symmetry line of \(H\), using the original motion for both. The two-piece obstruction rules this out and proves the measurable part of Theorem~\ref{thm:house}.
 
-\clearpage
 \section{A regular pentagon with measurable pieces}
 
 Kish's polygonal lower bound for regular \(n\)-gons and rectangular targets already includes the regular pentagon \cite[Corollaries 2 and 6]{kish}. The following consequence has a square target and allows measurable pieces.
@@ -142,8 +144,9 @@ Place the corresponding pentagon edge horizontally at \(y=0\), with the pentagon
 The six-piece square construction reported by Sloane and Theobald gives an upper bound for the pentagon-to-square problem \cite[\S 3]{sloanetheobald}. Theorem~\ref{thm:pentagon} supplies the lower bound of three in the measurable model.
 
 \section*{Verification}
-The lower bounds are analytic. The accompanying exact replay corroborates the coordinates of Dudeney's construction and checks the boundary invariant on explicit arrangements. The proof has received internal Codex checks. Claude feedback relayed by the project owner included a check of the regular-pentagon argument. Specialist review and formal proof-assistant verification remain pending.
+The lower bounds are analytic. The accompanying exact replay corroborates the coordinates of Dudeney's construction and checks the boundary invariant on explicit arrangements. The proof received internal Codex checks. The project owner also relayed a Claude review of the manuscript, the replay and its file checksums. Specialist review and formal proof-assistant verification remain pending.
 
+\clearpage
 \bibliographystyle{amsplain}
 \bibliography{references}
 \end{document}
