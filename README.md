@@ -4,6 +4,7 @@
 [![PDF and source checks](https://github.com/DannyExperiments/dudeney-joiners-problem/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dudeney-joiners-problem/actions/workflows/pdf.yml)
 [![Exact geometry replay](https://github.com/DannyExperiments/dudeney-joiners-problem/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dudeney-joiners-problem/actions/workflows/replay.yml)
 [![Partial Lean check](https://github.com/DannyExperiments/dudeney-joiners-problem/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dudeney-joiners-problem/actions/workflows/lean.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24831125.svg)](https://doi.org/10.5281/zenodo.24831125)
 
 **Answer.** Dudeney’s 1913 house requires exactly **three pieces** to form a square. The lower bound allows reflections and disconnected pieces. It also holds for arbitrary Lebesgue-measurable pieces when partitions are taken up to sets of area zero.
 
@@ -26,3 +27,7 @@ For measurable pieces, equal disk areas recover the signed edge sums in the fixe
 The proof is analytic. The exact replay checks the coordinates and example boundary sums. Lean checks the integer vanishing step in the fixed-point argument and the finite backward-orbit identity in Lemma 2. Historical priority remains provisional, and specialist review is pending. [Partial Lean formalization](formalization/README.md) · [Audit and priority notes](audits/README.md) · [What each check covers](CLAIMS_EVIDENCE_MATRIX.md)
 
 Download the single-file explorer from GitHub using **Download raw file**, then open it in a browser. The construction can be paused or scrubbed, and the obstruction view lets you move the glide axis.
+
+## Cite this work
+
+DannyExperiments (2026), *Three pieces are necessary in Dudeney’s Joiner’s Problem*, v1.0.0. [Version DOI](https://doi.org/10.5281/zenodo.24831125) · [All versions](https://doi.org/10.5281/zenodo.24831124) · [GitHub release](https://github.com/DannyExperiments/dudeney-joiners-problem/releases/tag/v1.0.0)
