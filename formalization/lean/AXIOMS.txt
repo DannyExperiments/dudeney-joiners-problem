@@ -1,0 +1,3 @@
+'Joiners.signedSquareCountZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joiners.indicator_difference' depends on axioms: [propext, Quot.sound]
+'Joiners.backward_telescoping' depends on axioms: [propext, Quot.sound]

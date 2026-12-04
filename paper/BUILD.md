@@ -9,4 +9,4 @@ review_dir=$(mktemp -d)
 pdfinfo "$review_dir/manuscript.pdf"
 ~~~
 
-The TeX file and bibliography are the complete manuscript source. The published snapshot will identify the exact PDF bytes by SHA-256. For the private preview, the PDF was compiled locally offline. The GitHub workflow checks the committed PDF and source artifact hashes.
+The TeX file and bibliography are the complete manuscript source. The checksum ledger identifies the exact PDF bytes. The supplied PDF was compiled locally offline. The GitHub workflow checks the committed PDF and source artifact hashes.

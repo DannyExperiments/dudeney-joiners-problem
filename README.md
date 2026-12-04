@@ -1,5 +1,9 @@
 # Three pieces are necessary in Dudeney’s Joiner’s Problem
 
+[![Evidence verification](https://github.com/DannyExperiments/dudeney-joiners-problem/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dudeney-joiners-problem/actions/workflows/verify.yml)
+[![PDF and source checks](https://github.com/DannyExperiments/dudeney-joiners-problem/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dudeney-joiners-problem/actions/workflows/pdf.yml)
+[![Exact geometry replay](https://github.com/DannyExperiments/dudeney-joiners-problem/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dudeney-joiners-problem/actions/workflows/replay.yml)
+
 **Answer.** Dudeney’s 1913 house requires exactly **three pieces** to form a square. The lower bound allows reflections and disconnected pieces. It also holds for arbitrary Lebesgue-measurable pieces when partitions are taken up to sets of area zero.
 
 [Paper (PDF)](paper/manuscript.pdf) · [TeX source](paper/manuscript.tex) · [Problem and proof sketch](PROBLEM_AND_PROOF.md) · [Offline explorer](visual/guide.html) · [Reproduce](REPRODUCIBILITY.md) · [Citation](CITATION.cff)
@@ -18,6 +22,6 @@ For measurable pieces, equal disk areas recover the signed edge sums in the fixe
 
 ## Verification
 
-The proof is analytic. The exact replay checks the coordinates and example boundary sums. Historical priority and specialist review remain open. [Audit and priority notes](audits/README.md) · [What each check covers](CLAIMS_EVIDENCE_MATRIX.md)
+The proof is analytic. The exact replay checks the coordinates and example boundary sums. Lean checks the integer vanishing step in the fixed-point argument and the finite backward-orbit identity in Lemma 2. Historical priority remains provisional, and specialist review is pending. [Partial Lean formalization](formalization/README.md) · [Audit and priority notes](audits/README.md) · [What each check covers](CLAIMS_EVIDENCE_MATRIX.md)
 
 Download the single-file explorer from GitHub using **Download raw file**, then open it in a browser. The construction can be paused or scrubbed, and the obstruction view lets you move the glide axis.
